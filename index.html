@@ -33,7 +33,18 @@
         // Keep the default light theme if storage is unavailable.
       }
     </script>
-    <link href="file/style.css?v=20261221" rel="stylesheet" />
+    <link href="file/style.css?v=vellum-05" rel="stylesheet" />
+    <noscript
+      ><style>
+        .open-finder,
+        .actions button {
+          display: none !important;
+        }
+        .abstract[hidden] {
+          display: block !important;
+        }
+      </style></noscript
+    >
   </head>
   <body id="top">
     <nav aria-label="Main" class="navbar">
@@ -42,14 +53,13 @@
       <a class="mobile-hide" href="#news">News</a>
       <a class="full" href="#education">Education</a>
       <a class="full" href="#exp">Experience</a>
-      <a class="wide" href="#pub">Publications</a>
+      <a href="#pub">Publications</a>
       <details class="nav-more">
         <summary>More</summary>
         <div class="menu">
           <a class="narrow" href="#news">News</a>
           <a class="tablet" href="#education">Education</a>
           <a class="tablet" href="#exp">Experience</a>
-          <a class="phone" href="#pub">Publications</a>
           <a href="#teach">Teaching</a>
           <a href="#awd">Awards</a>
           <a href="#serv">Service</a>
@@ -59,6 +69,20 @@
           <a href="#visitors">Visitor map</a>
         </div>
       </details>
+
+      <button
+        type="button"
+        aria-controls="finder"
+        class="open-finder"
+        title="Search the page (/)"
+        aria-label="Search this page"
+        aria-haspopup="dialog"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.8" />
+          <path d="m15 15 6 6" /></svg
+        ><kbd>/</kbd>
+      </button>
       <button
         aria-label="Switch to dark theme"
         class="theme-toggle"
@@ -77,15 +101,16 @@
         </svg>
       </button>
     </nav>
+    <div class="waterline" aria-hidden="true"></div>
     <main>
-      <header class="profile">
+      <header id="profile" class="profile">
         <img
           alt="Portrait of Yang Yang"
           class="portrait"
+          height="462"
+          src="file/yy-formal.webp"
           data-dark="file/portrait-dark.webp"
-          height="1296"
-          src="file/yy-formal.png"
-          width="1214"
+          width="432"
         />
         <div class="identity">
           <h1>
@@ -94,7 +119,9 @@
           </h1>
           <p class="role">
             PhD student in Computer Science<span class="sep"> · </span
-            ><a href="https://www.virginia.edu/">University of Virginia</a>
+            ><a href="https://www.virginia.edu/" rel="noopener noreferrer" target="_blank"
+              >University of Virginia</a
+            >
           </p>
           <div class="contact">
             <span>Rice Hall 530</span
@@ -109,6 +136,8 @@
             ><a
               aria-label="Google Scholar"
               href="https://scholar.google.com/citations?user=0IV2gRMAAAAJ&amp;hl=en"
+              rel="noopener noreferrer"
+              target="_blank"
               ><svg aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M21.42 10.92A1 1 0 0 0 21.4 9.08L12.83 5.18A2 2 0 0 0 11.17 5.18L2.6 9.08A1 1 0 0 0 2.6 10.91L11.18 14.82A2 2 0 0 0 12.84 14.82Z"
@@ -116,14 +145,22 @@
                 <path d="M22 10V16"></path>
                 <path d="M6 12.5V16A6 3 0 0 0 18 16V12.5"></path></svg
               >Scholar</a
-            ><a aria-label="GitHub" href="https://github.com/Elio-yang"
+            ><a
+              aria-label="GitHub"
+              href="https://github.com/Elio-yang"
+              rel="noopener noreferrer"
+              target="_blank"
               ><svg aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M15 22V18A4.8 4.8 0 0 0 14 14.5C17.28 14.5 20.72 12.5 20.72 9A4.5 4.5 0 0 0 19.5 5.5A4.2 4.2 0 0 0 19.38 2S18.42 1.65 15 3.3A13.4 13.4 0 0 0 9 3.3C5.58 1.65 4.62 2 4.62 2A4.2 4.2 0 0 0 4.5 5.5A4.5 4.5 0 0 0 3.28 9C3.28 12.5 6.72 14.5 10 14.5A4.8 4.8 0 0 0 9 18V22"
                 ></path>
                 <path d="M9 18C4.49 20 4 16 2 16"></path></svg
               >GitHub</a
-            ><a aria-label="LinkedIn" href="https://www.linkedin.com/in/aaronyy01/"
+            ><a
+              aria-label="LinkedIn"
+              href="https://www.linkedin.com/in/aaronyy01/"
+              rel="noopener noreferrer"
+              target="_blank"
               ><svg aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M16 8A6 6 0 0 1 22 14V21H18V14A2 2 0 0 0 16 12A2 2 0 0 0 14 14V21H10V14A6 6 0 0 1 16 8Z"
@@ -144,641 +181,1083 @@
       </aside>
       <div class="bio">
         <p>
-          Hi, I’m Yang. You can also call me Aaron. I’m advised by
-          Prof. <a href="http://adwaitjog.github.io/">Adwait Jog</a> in UVA’s
-          <a href="https://engineering.virginia.edu/department/computer-science">Department of Computer Science</a>,
-          where I study GPU architecture and confidential computing. I also work with
-          Prof. <a href="https://weikailin.github.io/">Wei-Kai Lin</a> on theoretical cryptography,
-          particularly homomorphic encryption and private information retrieval.
+          Hi, I’m Yang. You can also call me Aaron. I’m advised by Prof.
+          <a href="http://adwaitjog.github.io/" rel="noopener noreferrer" target="_blank">Adwait Jog</a> in
+          UVA’s
+          <a
+            href="https://engineering.virginia.edu/department/computer-science"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Department of Computer Science</a
+          >, where I study GPU architecture and confidential computing. I also work with Prof.
+          <a href="https://weikailin.github.io/" rel="noopener noreferrer" target="_blank">Wei-Kai Lin</a> on
+          theoretical cryptography, particularly homomorphic encryption and private information retrieval.
         </p>
         <p>
           In summer 2026, I worked on GPU confidential computing and homomorphic encryption as a hardware
-          security intern at <a href="https://www.nvidia.com/en-us/">NVIDIA</a>.
+          security intern at
+          <a href="https://www.nvidia.com/en-us/" rel="noopener noreferrer" target="_blank">NVIDIA</a>.
         </p>
         <p>
-          I earned my B.S. at <a href="https://ccst.jlu.edu.cn/index.htm">Jilin University</a>, where I worked
-          with Prof. <a href="https://jingweijiatan.github.io/">Jingweijia Tan</a> in the ETECA Lab. I also
-          spent time as a visiting student with Prof. <a href="https://liguangli.me/">Guangli Li</a> at the
-          State Key Laboratory of Processors, ICT, CAS.
+          I earned my B.S. at
+          <a href="https://ccst.jlu.edu.cn/index.htm" rel="noopener noreferrer" target="_blank"
+            >Jilin University</a
+          >, where I worked with Prof.
+          <a href="https://jingweijiatan.github.io/" rel="noopener noreferrer" target="_blank"
+            >Jingweijia Tan</a
+          >
+          in the ETECA Lab. I also spent time as a visiting student with Prof.
+          <a href="https://liguangli.me/" rel="noopener noreferrer" target="_blank">Guangli Li</a> at the State
+          Key Laboratory of Processors, ICT, CAS.
         </p>
       </div>
       <section aria-labelledby="interests-title" id="interests">
-        <h2 id="interests-title">Interests</h2>
-        <ul aria-label="Research topics" class="topics">
-          <li>GPU architecture</li>
-          <li>Trusted computing</li>
-          <li>Cryptography</li>
-          <li>Memory systems</li>
-        </ul>
-        <dl class="interest-notes">
-          <dt>Past</dt>
-          <dd>
-            I studied how to <a href="#netcrafter">reduce traffic between GPUs</a>,
-            <a href="#ispass">measure the overhead of GPU confidential computing</a>, and
-            <a href="#laegis">speed up encrypted page prefetching in unified virtual memory</a>.
-          </dd>
-          <dt>Current</dt>
-          <dd>
-            I’m currently interested in GPU confidential computing (CC) and cryptography, especially fully
-            homomorphic encryption (FHE) and double efficient private information retrieval (DEPIR).
-            I work on scaling CC with emerging memory technologies, co-designing FHE
-            algorithms and GPU architectures, and developing DEPIR protocols with better asymptotic
-            time–space trade-offs.
-          </dd>
-          <dt>Future</dt>
-          <dd>
-            I’m interested in how cryptographic theory can guide the co-design of protocols and CC systems.
-            I also want to make FHE and privacy-preserving LLM inference more efficient.
-          </dd>
-        </dl>
+        <h2 data-roman="I" id="interests-title">Interests</h2>
+        <div class="matter">
+          <ul aria-label="Research topics" class="topics">
+            <li>GPU architecture</li>
+            <li>Trusted computing</li>
+            <li>Cryptography</li>
+            <li>Memory systems</li>
+          </ul>
+          <dl class="interest-notes">
+            <dt>Past</dt>
+            <dd>
+              I studied how to <a href="#netcrafter">reduce traffic between GPUs</a>,
+              <a href="#ispass">measure the overhead of GPU confidential computing</a>, and
+              <a href="#laegis">speed up encrypted page prefetching in unified virtual memory</a>.
+            </dd>
+            <dt>Current</dt>
+            <dd>
+              I’m currently interested in GPU confidential computing (CC) and cryptography, especially fully
+              homomorphic encryption (FHE) and double efficient private information retrieval (DEPIR). I work
+              on scaling CC with emerging memory technologies, co-designing FHE algorithms and GPU
+              architectures, and developing DEPIR protocols with better asymptotic time–space trade-offs.
+            </dd>
+            <dt>Future</dt>
+            <dd>
+              I’m interested in how cryptographic theory can guide the co-design of protocols and CC systems. I
+              also want to make FHE and privacy-preserving LLM inference more efficient.
+            </dd>
+          </dl>
+        </div>
       </section>
       <section aria-labelledby="news-title" id="news">
-        <h2 id="news-title">News</h2>
-        <article class="news-item">
-          <time datetime="2026-08">Aug 2026</time>
-          <p>
-            I wrapped up my internship at <a href="https://www.nvidia.com/en-us/">NVIDIA</a> with a talk titled
-            “Homomorphic Encryption–Augmented GPU Confidential Computing for Secure LLM Inference.”
-          </p>
-        </article>
-        <article class="news-item">
-          <time datetime="2026-06">Jun 2026</time>
-          <p>
-            I gave a talk on “Toward Performance-Efficient GPU-based Confidential Computing: Analysis and
-            Optimization” at <a href="https://www.nvidia.com/en-us/">NVIDIA</a>.
-          </p>
-        </article>
-        <article class="news-item">
-          <time datetime="2026-03">Mar 2026</time>
-          <p>
-            <a href="#laegis">LÆGIS</a> was accepted at
-            <a href="https://iscaconf.org/isca2026/">ISCA ’26</a> in Raleigh.
-          </p>
-        </article>
-        <article class="news-item">
-          <time datetime="2026-01">Jan 2026</time>
-          <p>
-            I accepted an offer to join <a href="https://www.nvidia.com/en-us/">NVIDIA</a> as a hardware
-            security intern in Santa Clara for summer 2026. Special thanks to
-            <a href="https://zzrcxb.me/">Neil</a>,
-            <a href="https://www.linkedin.com/in/siddhartha-chhabra-a513a94/">Sid</a>,
-            <a href="https://www.linkedin.com/in/ambarishvyas/">Ambarish</a> and
-            <a href="https://research.nvidia.com/person/edward-suh">Edward</a> for the insightful conversations
-            and for making this possible.
-          </p>
-        </article>
-        <article class="news-item">
-          <time datetime="2025-12">Dec 2025</time>
-          <p>
-            I passed my
-            <a
-              href="https://engineering.virginia.edu/news-events/events/phd-qualifying-exam-presentation-yang-yang"
-              >PhD Qualifying Exam</a
-            >.
-          </p>
-        </article>
-        <article class="news-item">
-          <time datetime="2025-03">Mar 2025</time>
-          <p>
-            <a href="#netcrafter">NetCrafter</a> was accepted at
-            <a href="https://iscaconf.org/isca2025/">ISCA ’25</a> in Tokyo.
-          </p>
-        </article>
-        <article class="news-item">
-          <time datetime="2025-03">Mar 2025</time>
-          <p>
-            Our <a href="#ispass">paper on GPU confidential computing</a> was accepted at
-            <a href="https://ispass.org/ispass2025/">ISPASS ’25</a> in Ghent.
-          </p>
-        </article>
+        <h2 data-roman="II" id="news-title">News</h2>
+        <div class="matter">
+          <article class="news-item">
+            <time datetime="2026-08">Aug 2026</time>
+            <p>
+              I wrapped up my internship at
+              <a href="https://www.nvidia.com/en-us/" rel="noopener noreferrer" target="_blank">NVIDIA</a> with
+              a talk titled “Homomorphic Encryption–Augmented GPU Confidential Computing for Secure LLM
+              Inference.”
+            </p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-06">Jun 2026</time>
+            <p>
+              I gave a talk on “Toward Performance-Efficient GPU-based Confidential Computing: Analysis and
+              Optimization” at
+              <a href="https://www.nvidia.com/en-us/" rel="noopener noreferrer" target="_blank">NVIDIA</a>.
+            </p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-03">Mar 2026</time>
+            <p>
+              <a href="#laegis">LÆGIS</a> was accepted at
+              <a href="https://iscaconf.org/isca2026/" rel="noopener noreferrer" target="_blank">ISCA ’26</a>
+              in Raleigh.
+            </p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-01">Jan 2026</time>
+            <p>
+              I accepted an offer to join
+              <a href="https://www.nvidia.com/en-us/" rel="noopener noreferrer" target="_blank">NVIDIA</a> as a
+              hardware security intern in Santa Clara for summer 2026. Special thanks to
+              <a href="https://zzrcxb.me/" rel="noopener noreferrer" target="_blank">Neil</a>,
+              <a
+                href="https://www.linkedin.com/in/siddhartha-chhabra-a513a94/"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Sid</a
+              >,
+              <a href="https://www.linkedin.com/in/ambarishvyas/" rel="noopener noreferrer" target="_blank"
+                >Ambarish</a
+              >
+              and
+              <a href="https://research.nvidia.com/person/edward-suh" rel="noopener noreferrer" target="_blank"
+                >Edward</a
+              >
+              for the insightful conversations and for making this possible.
+            </p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-12">Dec 2025</time>
+            <p>
+              I passed my
+              <a
+                href="https://engineering.virginia.edu/news-events/events/phd-qualifying-exam-presentation-yang-yang"
+                rel="noopener noreferrer"
+                target="_blank"
+                >PhD Qualifying Exam</a
+              >.
+            </p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-03">Mar 2025</time>
+            <p>
+              <a href="#netcrafter">NetCrafter</a> was accepted at
+              <a href="https://iscaconf.org/isca2025/" rel="noopener noreferrer" target="_blank">ISCA ’25</a>
+              in Tokyo.
+            </p>
+          </article>
+          <article class="news-item">
+            <time datetime="2025-03">Mar 2025</time>
+            <p>
+              Our <a href="#ispass">paper on GPU confidential computing</a> was accepted at
+              <a href="https://ispass.org/ispass2025/" rel="noopener noreferrer" target="_blank">ISPASS ’25</a>
+              in Ghent.
+            </p>
+          </article>
+        </div>
       </section>
       <section aria-labelledby="education-title" id="education">
-        <h2 id="education-title">Education</h2>
-        <article class="education">
-          <img alt="" height="44" src="file/uva.ico" width="44" />
-          <div>
-            <h3>Ph.D. in Computer Science</h3>
-            <p>University of Virginia</p>
-          </div>
-          <span class="period">2023 – Present</span>
-        </article>
-        <article class="education">
-          <img alt="" height="44" src="file/jlu_logo.png" width="44" />
-          <div>
-            <h3>B.S. in Computer Science</h3>
-            <p>Jilin University</p>
-          </div>
-          <span class="period">2019 – 2023</span>
-        </article>
+        <h2 data-roman="III" id="education-title">Education</h2>
+        <div class="matter">
+          <article class="education">
+            <img alt="" height="44" src="file/uva.ico" width="44" />
+            <div>
+              <h3>Ph.D. in Computer Science</h3>
+              <p>University of Virginia</p>
+            </div>
+            <span class="period">2023 – Present</span>
+          </article>
+          <article class="education">
+            <img alt="" height="44" src="file/jlu_logo.png" width="44" />
+            <div>
+              <h3>B.S. in Computer Science</h3>
+              <p>Jilin University</p>
+            </div>
+            <span class="period">2019 – 2023</span>
+          </article>
+        </div>
       </section>
       <section aria-labelledby="exp-title" id="exp">
-        <h2 id="exp-title">Experience</h2>
-        <article class="experience">
-          <header>
-            <h3><a href="https://www.nvidia.com/en-us/">NVIDIA</a></h3>
-            <span class="period">May 2026 – Aug 2026</span>
-          </header>
-          <p class="location">Santa Clara, California, USA</p>
-          <dl class="facts">
-            <dt>Role</dt>
-            <dd>GPU Hardware Security Intern</dd>
-            <dt>Managers</dt>
-            <dd>
-              <a href="https://www.linkedin.com/in/vidhya-krishnan-5b4aaa8/">Vidhya Krishnan</a>,
-              <a href="https://www.linkedin.com/in/ambarishvyas/">Ambarish Vyas</a>
-            </dd>
-            <dt>Mentors</dt>
-            <dd>
-              <a href="https://www.linkedin.com/in/santosh-ghosh-phd-4b763621/">Santosh Ghosh</a>,
-              <a href="https://moeinghaniyoun.github.io/">Moein Ghaniyoun</a>
-            </dd>
-            <dt>Collaborators</dt>
-            <dd>
-              <a href="https://research.nvidia.com/person/chaz-gouert">Chaz Gouert</a>,
-              <a href="https://research.nvidia.com/person/jean-luc-watson">Jean-Luc Watson</a>,
-              <a href="https://research.nvidia.com/person/edward-suh">Edward Suh</a>
-            </dd>
-            <dt>Topics</dt>
-            <dd>GPU, Security, Confidential Computing, Homomorphic Encryption</dd>
-          </dl>
-        </article>
-        <article class="experience">
-          <header>
-            <h3><a href="https://insight-cal.github.io/">Insight Lab</a></h3>
-            <span class="period">Aug 2023 – Present</span>
-          </header>
-          <p class="location">University of Virginia, Charlottesville, Virginia, USA</p>
-          <dl class="facts">
-            <dt>Advisor</dt>
-            <dd><a href="http://adwaitjog.github.io/">Adwait Jog</a></dd>
-            <dt>Topics</dt>
-            <dd>GPU, Trusted Computing (TEE, Cryptography, etc.), Memory</dd>
-          </dl>
-        </article>
-        <article class="experience">
-          <header>
-            <h3>State Key Laboratory of Processors</h3>
-            <span class="period">Jul 2022 – Sep 2023</span>
-          </header>
-          <p class="location">ICT, CAS, Beijing, China</p>
-          <dl class="facts">
-            <dt>Advisors</dt>
-            <dd>
-              <a href="https://liguangli.me/">Guangli Li</a> and
-              <a href="https://fenniewxy.github.io/academicpages.github.io/"> Xueying Wang</a>
-            </dd>
-            <dt>Topics</dt>
-            <dd>Compiler, Profile-Guided Optimization, LLVM</dd>
-          </dl>
-        </article>
-        <article class="experience">
-          <header>
-            <h3>ETECA Lab</h3>
-            <span class="period">Feb 2022 – Jul 2023</span>
-          </header>
-          <p class="location">Jilin University, Changchun, Jilin, China</p>
-          <dl class="facts">
-            <dt>Advisor</dt>
-            <dd><a href="https://jingweijiatan.github.io/">Jingweijia Tan</a></dd>
-            <dt>Topics</dt>
-            <dd>GPU Power Modeling, MCM-GPU, Under-Voltage Reliability</dd>
-            <dt>Thesis</dt>
-            <dd>The Design and Implementation of Binary Code Analysis Framework for NVIDIA GPU</dd>
-          </dl>
-        </article>
+        <h2 data-roman="IV" id="exp-title">Experience</h2>
+        <div class="matter">
+          <article class="experience">
+            <header>
+              <h3>
+                <a href="https://www.nvidia.com/en-us/" rel="noopener noreferrer" target="_blank">NVIDIA</a>
+              </h3>
+              <span class="period">May 2026 – Aug 2026</span>
+            </header>
+            <p class="location">Santa Clara, California, USA</p>
+            <dl class="facts">
+              <dt>Role</dt>
+              <dd>GPU Hardware Security Intern</dd>
+              <dt>Managers</dt>
+              <dd>
+                <a
+                  href="https://www.linkedin.com/in/vidhya-krishnan-5b4aaa8/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Vidhya Krishnan</a
+                >,
+                <a href="https://www.linkedin.com/in/ambarishvyas/" rel="noopener noreferrer" target="_blank"
+                  >Ambarish Vyas</a
+                >
+              </dd>
+              <dt>Mentors</dt>
+              <dd>
+                <a
+                  href="https://www.linkedin.com/in/santosh-ghosh-phd-4b763621/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Santosh Ghosh</a
+                >,
+                <a href="https://moeinghaniyoun.github.io/" rel="noopener noreferrer" target="_blank"
+                  >Moein Ghaniyoun</a
+                >
+              </dd>
+              <dt>Collaborators</dt>
+              <dd>
+                <a
+                  href="https://research.nvidia.com/person/chaz-gouert"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Chaz Gouert</a
+                >,
+                <a
+                  href="https://research.nvidia.com/person/jean-luc-watson"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Jean-Luc Watson</a
+                >,
+                <a
+                  href="https://research.nvidia.com/person/edward-suh"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Edward Suh</a
+                >
+              </dd>
+              <dt>Topics</dt>
+              <dd>GPU, Security, Confidential Computing, Homomorphic Encryption</dd>
+            </dl>
+          </article>
+          <article class="experience">
+            <header>
+              <h3>
+                <a href="https://insight-cal.github.io/" rel="noopener noreferrer" target="_blank"
+                  >Insight Lab</a
+                >
+              </h3>
+              <span class="period">Aug 2023 – Present</span>
+            </header>
+            <p class="location">University of Virginia, Charlottesville, Virginia, USA</p>
+            <dl class="facts">
+              <dt>Advisor</dt>
+              <dd>
+                <a href="http://adwaitjog.github.io/" rel="noopener noreferrer" target="_blank">Adwait Jog</a>
+              </dd>
+              <dt>Topics</dt>
+              <dd>GPU, Trusted Computing (TEE, Cryptography, etc.), Memory</dd>
+            </dl>
+          </article>
+          <article class="experience">
+            <header>
+              <h3>State Key Laboratory of Processors</h3>
+              <span class="period">Jul 2022 – Sep 2023</span>
+            </header>
+            <p class="location">ICT, CAS, Beijing, China</p>
+            <dl class="facts">
+              <dt>Advisors</dt>
+              <dd>
+                <a href="https://liguangli.me/" rel="noopener noreferrer" target="_blank">Guangli Li</a> and
+                <a
+                  href="https://fenniewxy.github.io/academicpages.github.io/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Xueying Wang</a
+                >
+              </dd>
+              <dt>Topics</dt>
+              <dd>Compiler, Profile-Guided Optimization, LLVM</dd>
+            </dl>
+          </article>
+          <article class="experience">
+            <header>
+              <h3>ETECA Lab</h3>
+              <span class="period">Feb 2022 – Jul 2023</span>
+            </header>
+            <p class="location">Jilin University, Changchun, Jilin, China</p>
+            <dl class="facts">
+              <dt>Advisor</dt>
+              <dd>
+                <a href="https://jingweijiatan.github.io/" rel="noopener noreferrer" target="_blank"
+                  >Jingweijia Tan</a
+                >
+              </dd>
+              <dt>Topics</dt>
+              <dd>GPU Power Modeling, MCM-GPU, Under-Voltage Reliability</dd>
+              <dt>Thesis</dt>
+              <dd>The Design and Implementation of Binary Code Analysis Framework for NVIDIA GPU</dd>
+            </dl>
+          </article>
+        </div>
       </section>
       <section aria-labelledby="pub-title" id="pub">
-        <h2 id="pub-title">Publications</h2>
-        <article class="paper" id="laegis">
-          <p class="venue">ISCA ’26</p>
-          <div>
-            <h3 id="paper-title-1">
-              LÆGIS: Pinpointing and Addressing Performance Overheads of GPU-based Confidential Computing
-            </h3>
-            <p class="authors"><strong>Yang Yang</strong>, Adwait Jog</p>
-            <p class="venue-info">
-              IEEE/ACM International Symposium on Computer Architecture, Raleigh, NC, June 2026
-            </p>
-            <p class="result">
-              LÆGIS pre-encrypts memory pages on the CPU, achieving a 2.22× average speedup over the
-              confidential computing baseline with default prefetching.
-            </p>
-            <div class="actions">
-              <a href="https://adwaitjog.github.io/docs/pdf/yang_laegis_isca26.pdf">PDF</a
-              ><a href="./file/laegis-isca-26-slides.pdf">Slides</a
-              ><a href="https://github.com/insight-cal-uva/laegis-isca26-artifact">Code</a
-              ><button
-                aria-controls="summary0"
-                aria-describedby="paper-title-1"
-                aria-expanded="false"
-                class="text-button"
-                type="button"
-              >
-                Summary
-              </button>
-            </div>
-            <div class="abstract" hidden="" id="summary0">
-              <p>
-                GPU-based Confidential Computing (CC) combines a CPU trusted execution environment (TEE) with a
-                CC-capable GPU to protect data in use. However, it faces a memory wall: GPU memory is far more
-                limited than CPU memory. Unified virtual memory (UVM) alleviates this constraint by allowing
-                the CPU and GPU to share a single address space, with pages managed jointly by the GPU’s memory
-                management unit (GMMU) and a CPU-side UVM driver. This design, however, is fault-driven and
-                introduces significant overhead — when the GPU accesses pages residing in CPU memory, it
-                triggers page faults that are aggregated by the GMMU and processed in batches by the driver.
-                Under CC, every page migrated in this process must additionally be encrypted to ensure
-                confidentiality and integrity, further amplifying the cost.
+        <h2 data-roman="V" id="pub-title">Publications</h2>
+        <div class="matter">
+          <article class="paper" id="laegis">
+            <p class="venue">ISCA ’26</p>
+            <div>
+              <h3 id="paper-title-1">
+                <a
+                  href="https://adwaitjog.github.io/docs/pdf/yang_laegis_isca26.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >LÆGIS: Pinpointing and Addressing Performance Overheads of GPU-based Confidential
+                  Computing</a
+                >
+              </h3>
+              <p class="authors"><strong>Yang Yang</strong>, Adwait Jog</p>
+              <p class="venue-info">
+                IEEE/ACM International Symposium on Computer Architecture, Raleigh, NC, June 2026
               </p>
-              <p>
-                We identify three key inefficiencies in UVM-based GPU CC. First, it requires tight CPU–GPU
-                synchronization to negotiate initialization vectors (IVs) for AES-GCM encryption, placing
-                encryption on the critical path. While this design avoids storing IVs and thus eliminates the
-                overhead of integrity-tree maintenance, the resulting synchronization overhead significantly
-                degrades performance. Second, the driver thread often sits idle while waiting for new fault
-                batches to arrive, wasting CPU cycles that could otherwise be used for encryption. Third, even
-                when the CPU is utilized, CPU software encryption throughput is low (1.3 GB/s) because UVM
-                relies on Linux Kernel Crypto APIs that are not currently parallelized, further compounding the
-                slowdown.
+              <p class="result">
+                LÆGIS pre-encrypts memory pages on the CPU, achieving a 2.22× average speedup over the
+                confidential computing baseline with default prefetching.
               </p>
-              <p>
-                To address these inefficiencies, we propose LÆGIS, a design that opportunistically pre-encrypts
-                pages on the CPU. LÆGIS leverages secure high-bandwidth memory (HBM) for flexible IV
-                management, introducing an IV Bank stored in 3D-stacked HBM that decouples encryption from
-                CPU–GPU synchronization while eliminating the need for integrity trees. This enables
-                out-of-order encryption and substantially improves UVM performance under CC. Our evaluation
-                shows that LÆGIS significantly reduces CC overhead, achieving up to 3.13× (2.22× on average)
-                and 5.05× (2.74× on average) speedup over the CC baseline under default and aggressive
-                prefetching, respectively.
+              <div class="actions">
+                <a
+                  href="https://adwaitjog.github.io/docs/pdf/yang_laegis_isca26.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >PDF</a
+                ><a href="./file/laegis-isca-26-slides.pdf" rel="noopener noreferrer" target="_blank">Slides</a
+                ><a
+                  href="https://github.com/insight-cal-uva/laegis-isca26-artifact"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Code</a
+                ><button
+                  aria-controls="summary0"
+                  aria-describedby="paper-title-1"
+                  aria-expanded="false"
+                  class="text-button"
+                  type="button"
+                >
+                  Summary
+                </button>
+                <button
+                  aria-haspopup="dialog"
+                  aria-label="Cite LÆGIS: Pinpointing and Addressing Performance Overheads of GPU-based Confidential Computing"
+                  class="cite-button"
+                  type="button"
+                >
+                  Cite
+                </button>
+              </div>
+              <div class="abstract" hidden="" id="summary0">
+                <p>
+                  GPU-based Confidential Computing (CC) combines a CPU trusted execution environment (TEE) with
+                  a CC-capable GPU to protect data in use. However, it faces a memory wall: GPU memory is far
+                  more limited than CPU memory. Unified virtual memory (UVM) alleviates this constraint by
+                  allowing the CPU and GPU to share a single address space, with pages managed jointly by the
+                  GPU’s memory management unit (GMMU) and a CPU-side UVM driver. This design, however, is
+                  fault-driven and introduces significant overhead — when the GPU accesses pages residing in
+                  CPU memory, it triggers page faults that are aggregated by the GMMU and processed in batches
+                  by the driver. Under CC, every page migrated in this process must additionally be encrypted
+                  to ensure confidentiality and integrity, further amplifying the cost.
+                </p>
+                <p>
+                  We identify three key inefficiencies in UVM-based GPU CC. First, it requires tight CPU–GPU
+                  synchronization to negotiate initialization vectors (IVs) for AES-GCM encryption, placing
+                  encryption on the critical path. While this design avoids storing IVs and thus eliminates the
+                  overhead of integrity-tree maintenance, the resulting synchronization overhead significantly
+                  degrades performance. Second, the driver thread often sits idle while waiting for new fault
+                  batches to arrive, wasting CPU cycles that could otherwise be used for encryption. Third,
+                  even when the CPU is utilized, CPU software encryption throughput is low (1.3 GB/s) because
+                  UVM relies on Linux Kernel Crypto APIs that are not currently parallelized, further
+                  compounding the slowdown.
+                </p>
+                <p>
+                  To address these inefficiencies, we propose LÆGIS, a design that opportunistically
+                  pre-encrypts pages on the CPU. LÆGIS leverages secure high-bandwidth memory (HBM) for
+                  flexible IV management, introducing an IV Bank stored in 3D-stacked HBM that decouples
+                  encryption from CPU–GPU synchronization while eliminating the need for integrity trees. This
+                  enables out-of-order encryption and substantially improves UVM performance under CC. Our
+                  evaluation shows that LÆGIS significantly reduces CC overhead, achieving up to 3.13× (2.22×
+                  on average) and 5.05× (2.74× on average) speedup over the CC baseline under default and
+                  aggressive prefetching, respectively.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="paper" id="netcrafter">
+            <p class="venue">ISCA ’25</p>
+            <div>
+              <h3 id="paper-title-2">
+                <a
+                  href="https://dl.acm.org/doi/10.1145/3695053.3731040"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >NetCrafter: Tailoring Network Traffic for Non-Uniform Bandwidth Multi-GPU Systems</a
+                >
+              </h3>
+              <p class="authors">
+                Amel Fatima, <strong>Yang Yang</strong>, Yifan Sun, Rachata Ausavarungnirun, Adwait Jog
               </p>
-            </div>
-          </div>
-        </article>
-        <article class="paper" id="netcrafter">
-          <p class="venue">ISCA ’25</p>
-          <div>
-            <h3 id="paper-title-2">
-              NetCrafter: Tailoring Network Traffic for Non-Uniform Bandwidth Multi-GPU Systems
-            </h3>
-            <p class="authors">
-              Amel Fatima, <strong>Yang Yang</strong>, Yifan Sun, Rachata Ausavarungnirun, Adwait Jog
-            </p>
-            <p class="venue-info">
-              ACM International Symposium on Computer Architecture, Tokyo, Japan, June 2025
-            </p>
-            <p class="result">
-              NetCrafter reduces traffic on slower links between GPUs by combining partially filled transfers
-              and trimming redundant data.
-            </p>
-            <div class="actions">
-              <a href="https://dl.acm.org/doi/10.1145/3695053.3731040">Paper</a
-              ><a href="./file/ISCA25_NetCrafter.pdf">Slides (PDF)</a
-              ><a href="./file/netcrafter_isca25.pptx">PPTX</a
-              ><button
-                aria-controls="summary1"
-                aria-describedby="paper-title-2"
-                aria-expanded="false"
-                class="text-button"
-                type="button"
-              >
-                Summary
-              </button>
-            </div>
-            <div class="abstract" hidden="" id="summary1">
-              <p>
-                We present NetCrafter, a set of novel techniques to manage network traffic, especially across
-                low-bandwidth links in multi-GPU systems. NetCrafter reduces the volume of flit traffic by (i)
-                stitching compatible, partially filled flits, (ii) trimming unnecessary flits to avoid
-                redundant transfers, and (iii) sequencing flits so that latency-sensitive ones arrive at their
-                destinations faster.
+              <p class="venue-info">
+                ACM International Symposium on Computer Architecture, Tokyo, Japan, June 2025
               </p>
-            </div>
-          </div>
-        </article>
-        <article class="paper" id="ispass">
-          <p class="venue">ISPASS ’25</p>
-          <div>
-            <h3 id="paper-title-3">
-              Dissecting Performance Overheads of Confidential Computing on GPU-based Systems
-            </h3>
-            <p class="authors"><strong>Yang Yang</strong>, Mohammad Sonji, Adwait Jog</p>
-            <p class="venue-info">
-              IEEE International Symposium on Performance Analysis of Systems and Software, Ghent, Belgium, May
-              2025
-            </p>
-            <p class="result">
-              For kernels that do not use unified memory, confidential computing adds time to launch and
-              queuing while leaving execution time largely unchanged.
-            </p>
-            <div class="actions">
-              <a href="https://ieeexplore.ieee.org/document/11096367">Paper</a
-              ><a href="./file/ispass-25-slides.pdf">ISPASS slides</a
-              ><a href="https://adwaitjog.github.io/docs/pdf/CCSummit-June18.pdf">CC Summit slides</a
-              ><a href="https://github.com/insight-cal-uva/hcc-ispass25-artifact">Artifact</a
-              ><button
-                aria-controls="summary2"
-                aria-describedby="paper-title-3"
-                aria-expanded="false"
-                class="text-button"
-                type="button"
-              >
-                Summary
-              </button>
-            </div>
-            <div class="abstract" hidden="" id="summary2">
-              <p>
-                Confidential computing (CC) is a critical technology for protecting data in use. By leveraging
-                encryption and virtual machine (VM) level isolation, CC allows existing code to run without
-                modification while offering confidentiality and integrity guarantees. However, the performance
-                impact of CC in GPU-based systems can be significant. In this work, we present a comprehensive
-                performance evaluation of CC guided by a simple performance model. Specifically, we start by
-                evaluating CUDA applications with a focus on data transfer, memory management, encryption,
-                kernel launch, and kernel execution. We also present a detailed event-level analysis of these
-                applications, revealing that the execution times of kernels that do not use unified virtual
-                memory (UVM) are mostly unaffected, while associated kernel launch overhead and queuing time
-                increase significantly. On the other hand, the execution time of kernels using UVM increases
-                drastically under CC, in addition to other launch and queuing overheads. We also study CNN
-                training and LLM inference to see how CC overhead would affect them. Finally, we consider
-                several optimization techniques, including kernel fusion, overlapping, and quantization,
-                towards addressing the overheads of CC.
+              <p class="result">
+                NetCrafter reduces traffic on slower links between GPUs by combining partially filled transfers
+                and trimming redundant data.
               </p>
+              <div class="actions">
+                <a
+                  href="https://dl.acm.org/doi/10.1145/3695053.3731040"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Paper</a
+                ><a href="./file/ISCA25_NetCrafter.pdf" rel="noopener noreferrer" target="_blank"
+                  >Slides (PDF)</a
+                ><a href="./file/netcrafter_isca25.pptx" rel="noopener noreferrer" target="_blank">PPTX</a
+                ><button
+                  aria-controls="summary1"
+                  aria-describedby="paper-title-2"
+                  aria-expanded="false"
+                  class="text-button"
+                  type="button"
+                >
+                  Summary
+                </button>
+                <button
+                  aria-haspopup="dialog"
+                  aria-label="Cite NetCrafter: Tailoring Network Traffic for Non-Uniform Bandwidth Multi-GPU Systems"
+                  class="cite-button"
+                  type="button"
+                >
+                  Cite
+                </button>
+              </div>
+              <div class="abstract" hidden="" id="summary1">
+                <p>
+                  We present NetCrafter, a set of novel techniques to manage network traffic, especially across
+                  low-bandwidth links in multi-GPU systems. NetCrafter reduces the volume of flit traffic by
+                  (i) stitching compatible, partially filled flits, (ii) trimming unnecessary flits to avoid
+                  redundant transfers, and (iii) sequencing flits so that latency-sensitive ones arrive at
+                  their destinations faster.
+                </p>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+          <article class="paper" id="ispass">
+            <p class="venue">ISPASS ’25</p>
+            <div>
+              <h3 id="paper-title-3">
+                <a
+                  href="https://ieeexplore.ieee.org/document/11096367"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Dissecting Performance Overheads of Confidential Computing on GPU-based Systems</a
+                >
+              </h3>
+              <p class="authors"><strong>Yang Yang</strong>, Mohammad Sonji, Adwait Jog</p>
+              <p class="venue-info">
+                IEEE International Symposium on Performance Analysis of Systems and Software, Ghent, Belgium,
+                May 2025
+              </p>
+              <p class="result">
+                For kernels that do not use unified memory, confidential computing adds time to launch and
+                queuing while leaving execution time largely unchanged.
+              </p>
+              <div class="actions">
+                <a
+                  href="https://ieeexplore.ieee.org/document/11096367"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Paper</a
+                ><a href="./file/ispass-25-slides.pdf" rel="noopener noreferrer" target="_blank"
+                  >ISPASS slides</a
+                ><a
+                  href="https://adwaitjog.github.io/docs/pdf/CCSummit-June18.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >CC Summit slides</a
+                ><a
+                  href="https://github.com/insight-cal-uva/hcc-ispass25-artifact"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Artifact</a
+                ><button
+                  aria-controls="summary2"
+                  aria-describedby="paper-title-3"
+                  aria-expanded="false"
+                  class="text-button"
+                  type="button"
+                >
+                  Summary
+                </button>
+                <button
+                  aria-haspopup="dialog"
+                  aria-label="Cite Dissecting Performance Overheads of Confidential Computing on GPU-based Systems"
+                  class="cite-button"
+                  type="button"
+                >
+                  Cite
+                </button>
+              </div>
+              <div class="abstract" hidden="" id="summary2">
+                <p>
+                  Confidential computing (CC) is a critical technology for protecting data in use. By
+                  leveraging encryption and virtual machine (VM) level isolation, CC allows existing code to
+                  run without modification while offering confidentiality and integrity guarantees. However,
+                  the performance impact of CC in GPU-based systems can be significant. In this work, we
+                  present a comprehensive performance evaluation of CC guided by a simple performance model.
+                  Specifically, we start by evaluating CUDA applications with a focus on data transfer, memory
+                  management, encryption, kernel launch, and kernel execution. We also present a detailed
+                  event-level analysis of these applications, revealing that the execution times of kernels
+                  that do not use unified virtual memory (UVM) are mostly unaffected, while associated kernel
+                  launch overhead and queuing time increase significantly. On the other hand, the execution
+                  time of kernels using UVM increases drastically under CC, in addition to other launch and
+                  queuing overheads. We also study CNN training and LLM inference to see how CC overhead would
+                  affect them. Finally, we consider several optimization techniques, including kernel fusion,
+                  overlapping, and quantization, towards addressing the overheads of CC.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
       <section aria-labelledby="teach-title" id="teach">
-        <h2 id="teach-title">Teaching</h2>
-
-        <div class="info-item">
-          <span class="info-tag">Fall 2024</span>
-          <p>
-            TA for
-            <a href="https://adwaitjog.github.io/teach/uva_6354_f24.html"
-              ><b>CS 6354: Computer Architecture</b></a
-            >
-          </p>
-        </div>
-        <div class="info-item">
-          <span class="info-tag">Fall 2025</span>
-          <p>
-            TA for
-            <a href="https://adwaitjog.github.io/teach/uva_4444_f25.html"
-              ><b>CS 4444: Introduction to Parallel Computing</b></a
-            >
-          </p>
+        <h2 data-roman="VI" id="teach-title">Teaching</h2>
+        <div class="matter">
+          <div class="info-item">
+            <span class="info-tag">Fall 2024</span>
+            <p>
+              TA for
+              <a
+                href="https://adwaitjog.github.io/teach/uva_6354_f24.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><b>CS 6354: Computer Architecture</b></a
+              >
+            </p>
+          </div>
+          <div class="info-item">
+            <span class="info-tag">Fall 2025</span>
+            <p>
+              TA for
+              <a
+                href="https://adwaitjog.github.io/teach/uva_4444_f25.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><b>CS 4444: Introduction to Parallel Computing</b></a
+              >
+            </p>
+          </div>
         </div>
       </section>
       <section aria-labelledby="awd-title" id="awd">
-        <h2 id="awd-title">Awards</h2>
-
-        <ul class="plain-card-list">
-          <li>
-            [<b>Division Champion &amp; 3rd Place</b>]
-            <a href="https://webs.comm.virginia.edu/HT/HedgeTournament.html"
-              >2026 UVA McIntire Hedge Tournament</a
-            >, with <a href="https://www.linkedin.com/in/jhtfarrell">John Farrell</a> (lead) and
-            <a href="https://www.linkedin.com/in/larschristensen10/">Lars Christensen</a>
-          </li>
-          <li>[<b>Travel Grant</b>] <span>ISPASS'25</span> <span>ISCA'25</span> <span>ISCA'26</span></li>
-          <li>[<b>UVA Fellowship</b>] 2023</li>
-          <li>[<b>JLU Scholarship</b>] 2019 2020 2021 2022</li>
-        </ul>
+        <h2 data-roman="VII" id="awd-title">Awards</h2>
+        <div class="matter">
+          <ul class="plain-card-list">
+            <li>
+              [<b>Division Champion &amp; 3rd Place</b>]
+              <a
+                href="https://webs.comm.virginia.edu/HT/HedgeTournament.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                >2026 UVA McIntire Hedge Tournament</a
+              >, with
+              <a href="https://www.linkedin.com/in/jhtfarrell" rel="noopener noreferrer" target="_blank"
+                >John Farrell</a
+              >
+              (lead) and
+              <a
+                href="https://www.linkedin.com/in/larschristensen10/"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Lars Christensen</a
+              >
+            </li>
+            <li>[<b>Travel Grant</b>] <span>ISPASS'25</span> <span>ISCA'25</span> <span>ISCA'26</span></li>
+            <li>[<b>UVA Fellowship</b>] 2023</li>
+            <li>[<b>JLU Scholarship</b>] 2019 2020 2021 2022</li>
+          </ul>
+        </div>
       </section>
       <section aria-labelledby="serv-title" id="serv">
-        <h2 id="serv-title">Service</h2>
-
-        <ul class="plain-card-list">
-          <li>[<b>PC</b>] <a href="https://www.haspworkshop.org/2026/index.html">HASP'26</a></li>
-          <li>
-            [<b>Reviewer</b>]
-            <a href="https://www.computer.org/csdl/journal/tc">IEEE Transactions on Computers</a>
-          </li>
-          <li>[<b>Submission Chair</b>] <a href="https://iiswc.org/iiswc2026/">IISWC'26</a></li>
-          <li>
-            [<b>GPU-RIG</b>] Coordinating logistics for
-            <a href="https://engineering.virginia.edu/labs-groups/gpu-accelerated-computing"
-              >GPU Research Interest Group</a
-            >
-            across <a href="https://engineering.virginia.edu/">UVA SEAS</a> in 2026/2027.
-          </li>
-          <li>
-            [<b>AE Committee</b>] <a href="https://iiswc.org/iiswc2025/">IISWC'25</a>,
-            <a href="https://www.asplos-conference.org/asplos2027/">ASPLOS'27</a>
-          </li>
-          <li>
-            [<b>SIG</b>] Co-organizer of Systems-Interest-Group (SIG) meetings at
-            <a href="https://engineering.virginia.edu/department/computer-science">UVA CS</a> in 2024/2025.
-          </li>
-        </ul>
-      </section>
-      <section aria-labelledby="tools-title" id="tools">
-        <h2 id="tools-title">Useful Tools</h2>
-
-        <details class="tool-group">
-          <summary>GPU</summary>
-          <ol class="tool-list">
-            <li><a href="https://github.com/gpgpu-sim/gpgpu-sim_distribution">GPGPU-Sim</a></li>
-            <li><a href="https://github.com/CMU-SAFARI/Mosaic">Mosaic</a>: virtual memory support</li>
+        <h2 data-roman="VIII" id="serv-title">Service</h2>
+        <div class="matter">
+          <ul class="plain-card-list">
             <li>
-              <a href="https://github.com/DebashisGanguly/gpgpu-sim_UVMSmart">UVMSmart</a>: unified virtual
-              memory support
-            </li>
-            <li><a href="https://github.com/adwaitjog/mafia">MAFIA</a>: multi-tenant support</li>
-            <li>
-              <a href="https://www.cs.sjtu.edu.cn/~leng-jw/release/release/gpuvolt.html">GPUVolt</a>: PDN and
-              voltage noise
-            </li>
-            <li><a href="https://gitlab.com/akita/mgpusim">MGPUSim</a>: multi-GPU support</li>
-            <li>
-              <a href="https://github.com/csl-iisc/MGVM-MICRO2022">MGVM</a>: MCM-GPU virtual memory support
-            </li>
-            <li><a href="https://github.com/platformxlab/G10">G10</a>: GPU UVM with SSD swapping support</li>
-            <li><a href="https://github.com/csl-iisc/SUV-MICRO24">SUV</a>: GPU UVM and static analysis</li>
-            <li>
-              <a href="https://github.com/csl-iisc/SBRP-ASPLOS23">GPGPU-Sim+NVM</a>: Persistency Model for GPUs
+              [<b>PC</b>]
+              <a href="https://www.haspworkshop.org/2026/index.html" rel="noopener noreferrer" target="_blank"
+                >HASP'26</a
+              >
             </li>
             <li>
-              <a href="https://dl.acm.org/doi/10.1145/3673038.3673058">GPGPU-Sim+SMC</a>: Selective memory
-              compression
-            </li>
-          </ol>
-        </details>
-        <details class="tool-group">
-          <summary>Architecture</summary>
-          <ol class="tool-list">
-            <li>
-              <a href="https://github.com/SET-Scheduling-Project/GEMINI-HPCA2024">GEMINI (DNN Chiplet)</a>
-            </li>
-            <li><a href="https://github.com/VIA-Research/vTrainer">vTrain (LLM Arch)</a></li>
-            <li><a href="https://github.com/PrincetonUniversity/LLMCompass">LLMCompass (LLM HW Arch)</a></li>
-            <li><a href="https://github.com/pcie-bench/pcie-model">PCIe Model</a></li>
-            <li><a href="https://github.com/PSAL-POSTECH/ONNXimizer">ONNXim</a></li>
-            <li><a href="https://github.com/scale-snu/LLMSimulator">LLMSimulator</a></li>
-          </ol>
-        </details>
-        <details class="tool-group">
-          <summary>Memory/Storage</summary>
-          <ol class="tool-list">
-            <li><a href="https://github.com/zxhero/gem5-CXL.git">Gem5-CXL</a></li>
-            <li><a href="https://github.com/CMU-SAFARI/MQSim">MQSim</a></li>
-            <li><a href="https://github.com/spypaul/MQSim_CXL">MQSim-CXL</a></li>
-            <li><a href="https://github.com/ferry-hhh/CXL-DMSim">CXL-DMSim (Gem5)</a></li>
-            <li><a href="https://github.com/PSAL-POSTECH/M2NDP-public">CXL-NDP</a></li>
-            <li><a href="https://github.com/VIA-Research/uPIMulator">uPIMulator</a></li>
-          </ol>
-        </details>
-        <details class="tool-group">
-          <summary>CUDA/GPU Low-level</summary>
-          <ol class="tool-list">
-            <li><a href="https://github.com/NVlabs/NVBit">NVBit</a>: SASS</li>
-            <li><a href="https://github.com/hgl71964/cuasmrl/tree/reproduce">cuasmrl</a>: SASS+RL</li>
-            <li><a href="https://github.com/UniHD-CEG/cuda-flux">CUDAFlux</a>: LLVM and PTX</li>
-            <li><a href="https://github.com/NervanaSystems/maxas">MaxAs</a></li>
-            <li><a href="https://github.com/daadaada/turingas">TuringAs</a></li>
-            <li><a href="https://github.com/openppl-public/CuAssembler">CuAssembler</a></li>
-            <li>
-              <a href="https://github.com/decodecudabinary/Decoding-CUDA-Binary">Decoding-CUDA-Binary</a>
-            </li>
-            <li><a href="https://github.com/0x5ec1ab/gpu-tlb">Reverse-Engineering GPU TLB</a></li>
-          </ol>
-        </details>
-        <details class="tool-group">
-          <summary>Cryptography</summary>
-          <ol class="tool-list">
-            <li><a href="./blog/9-20-FHE">FHE, MPC, PIR and Other Libraries</a></li>
-          </ol>
-        </details>
-      </section>
-      <section aria-labelledby="memo-title" id="memo">
-        <h2 id="memo-title">Memos</h2>
-
-        <ul class="memo-list">
-          <li>
-            System &amp; Arch Conference Deadline: [<a
-              href="https://dants.github.io/index_sysvenues_deadline.html"
-              >Link</a
-            >]
-          </li>
-          <li>Security Conference Deadline: [<a href="https://sslab.skku.edu/deadlines.html">Link</a>]</li>
-          <li>
-            Introduction blogs about Intel SGX: [<a
-              href="https://blog.quarkslab.com/overview-of-intel-sgx-part-1-sgx-internals.html"
-              >Part I</a
-            >] [<a href="https://blog.quarkslab.com/overview-of-intel-sgx-part-2-sgx-externals.html">Part II</a
-            >]
-          </li>
-          <li>
-            Basic concepts about Confidential Computing (CC): [<a
-              href="https://confidentialcomputing.io/resources/white-papers-reports/"
-              >Whitepapers</a
-            >]
-          </li>
-          <li>
-            Intel SGX: [<a
-              href="https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/library.html"
-              >Library</a
-            >]
-          </li>
-        </ul>
-        <details class="memo-more">
-          <summary>
-            <span class="memo-more-open">Show more</span>
-            <span class="memo-more-close">Show less</span>
-          </summary>
-          <ul class="memo-list">
-            <li>
-              Intel AVX-family extension: [<a
-                href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html"
-                >Reference</a
-              >]
-            </li>
-            <li>Linux memory management: [<a href="https://docs.kernel.org/mm/index.html">Docs</a>]</li>
-            <li>Page mapping: [<a href="https://github.com/dwks/pagemap">Codes</a>]</li>
-            <li>
-              How to access Linux physical memory (/dev/mem): [<a href="https://github.com/radii/devmem2"
-                >Codes</a
-              >] [<a href="https://bakhi.github.io/devmem/">Blog</a>]
+              [<b>Reviewer</b>]
+              <a href="https://www.computer.org/csdl/journal/tc" rel="noopener noreferrer" target="_blank"
+                >IEEE Transactions on Computers</a
+              >
             </li>
             <li>
-              How to perform virtual2physical address mapping: [<a
-                href="https://embeddedguruji.blogspot.com/2019/05/linux-module-to-convert-virtual-to.html"
-                >Kernel</a
-              >] [<a href="https://eastrivervillage.com/Virtual-memory-to-Physical-memory/">User 1</a>] [<a
-                href="https://shanetully.com/2014/12/translating-virtual-addresses-to-physcial-addresses-in-user-space/"
-                >User 2</a
-              >]
+              [<b>Submission Chair</b>]
+              <a href="https://iiswc.org/iiswc2026/" rel="noopener noreferrer" target="_blank">IISWC'26</a>
             </li>
             <li>
-              MQ-Sim Tutorial: [<a
-                href="https://www.youtube.com/watch?v=d40ekgmjM98&amp;t=12s&amp;ab_channel=OnurMutluLectures"
-                >video</a
-              >][<a
-                href="https://safari.ethz.ch/projects_and_seminars/spring2022/lib/exe/fetch.php?media=pns_modern_ssds_fs2022_4th_before_meeting.pdf"
-                >slides</a
-              >]
-            </li>
-            <li>A note on how to debug GPGPU-Sim: [<a href="./blog/10-25-how-to-debug-gpgpu-sim">note</a>]</li>
-            <li>
-              CXL paper reading blog series from Zhihu (Chinese) [<a
-                href="https://zhuanlan.zhihu.com/p/673281189"
-                >Link</a
-              >]
+              [<b>GPU-RIG</b>] Coordinating logistics for
+              <a
+                href="https://engineering.virginia.edu/labs-groups/gpu-accelerated-computing"
+                rel="noopener noreferrer"
+                target="_blank"
+                >GPU Research Interest Group</a
+              >
+              across
+              <a href="https://engineering.virginia.edu/" rel="noopener noreferrer" target="_blank"
+                >UVA SEAS</a
+              >
+              in 2026/2027.
             </li>
             <li>
-              CXL cache coherence and why from Zhihu (Chinese) [<a
-                href="https://www.zhihu.com/question/392146033"
-                >Link</a
-              >]
+              [<b>AE Committee</b>]
+              <a href="https://iiswc.org/iiswc2025/" rel="noopener noreferrer" target="_blank">IISWC'25</a>,
+              <a href="https://www.asplos-conference.org/asplos2027/" rel="noopener noreferrer" target="_blank"
+                >ASPLOS'27</a
+              >
             </li>
             <li>
-              Latency Numbers Every Programmer Should Know [<a
-                href="https://colin-scott.github.io/personal_website/research/interactive_latency.html"
-                >Link1</a
-              >] [<a href="https://gist.github.com/jboner/2841832">Link2</a>] [<a
-                href="https://brenocon.com/dean_perf.html"
-                >Link3</a
-              >]
-            </li>
-            <li>ML System papers: [<a href="https://github.com/byungsoo-oh/ml-systems-papers">Link</a>]</li>
-            <li>
-              Resource Collection of Performance Measurement/Analysis [<a href="./blog/6-19-Perf">here</a>]
-            </li>
-            <li>
-              LaTeX Symbols: [<a href="https://artofproblemsolving.com/wiki/index.php/LaTeX:Symbols">Link1</a>]
-              [<a href="https://ctan.math.utah.edu/ctan/tex-archive/info/symbols/comprehensive/symbols-a4.pdf"
-                >Link2</a
-              >]
-            </li>
-            <li>
-              Instruction latency: [<a
-                href="https://kib.kiev.ua/x86docs/Intel/ThroughputLatency/336289-002.pdf"
-                >PDF1</a
-              >] [<a href="https://www.agner.org/optimize/instruction_tables.pdf">PDF2</a>]
+              [<b>SIG</b>] Co-organizer of Systems-Interest-Group (SIG) meetings at
+              <a
+                href="https://engineering.virginia.edu/department/computer-science"
+                rel="noopener noreferrer"
+                target="_blank"
+                >UVA CS</a
+              >
+              in 2024/2025.
             </li>
           </ul>
-        </details>
+        </div>
+      </section>
+      <section aria-labelledby="tools-title" id="tools">
+        <h2 data-roman="IX" id="tools-title">Useful Tools</h2>
+        <div class="matter">
+          <details class="tool-group">
+            <summary data-count="11">GPU</summary>
+            <ol class="tool-list">
+              <li>
+                <a
+                  href="https://github.com/gpgpu-sim/gpgpu-sim_distribution"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >GPGPU-Sim</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/CMU-SAFARI/Mosaic" rel="noopener noreferrer" target="_blank"
+                  >Mosaic</a
+                >: virtual memory support
+              </li>
+              <li>
+                <a
+                  href="https://github.com/DebashisGanguly/gpgpu-sim_UVMSmart"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >UVMSmart</a
+                >: unified virtual memory support
+              </li>
+              <li>
+                <a href="https://github.com/adwaitjog/mafia" rel="noopener noreferrer" target="_blank">MAFIA</a
+                >: multi-tenant support
+              </li>
+              <li>
+                <a
+                  href="https://www.cs.sjtu.edu.cn/~leng-jw/release/release/gpuvolt.html"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >GPUVolt</a
+                >: PDN and voltage noise
+              </li>
+              <li>
+                <a href="https://gitlab.com/akita/mgpusim" rel="noopener noreferrer" target="_blank">MGPUSim</a
+                >: multi-GPU support
+              </li>
+              <li>
+                <a href="https://github.com/csl-iisc/MGVM-MICRO2022" rel="noopener noreferrer" target="_blank"
+                  >MGVM</a
+                >: MCM-GPU virtual memory support
+              </li>
+              <li>
+                <a href="https://github.com/platformxlab/G10" rel="noopener noreferrer" target="_blank">G10</a
+                >: GPU UVM with SSD swapping support
+              </li>
+              <li>
+                <a href="https://github.com/csl-iisc/SUV-MICRO24" rel="noopener noreferrer" target="_blank"
+                  >SUV</a
+                >: GPU UVM and static analysis
+              </li>
+              <li>
+                <a href="https://github.com/csl-iisc/SBRP-ASPLOS23" rel="noopener noreferrer" target="_blank"
+                  >GPGPU-Sim+NVM</a
+                >: Persistency Model for GPUs
+              </li>
+              <li>
+                <a
+                  href="https://dl.acm.org/doi/10.1145/3673038.3673058"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >GPGPU-Sim+SMC</a
+                >: Selective memory compression
+              </li>
+            </ol>
+          </details>
+          <details class="tool-group">
+            <summary data-count="6">Architecture</summary>
+            <ol class="tool-list">
+              <li>
+                <a
+                  href="https://github.com/SET-Scheduling-Project/GEMINI-HPCA2024"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >GEMINI (DNN Chiplet)</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/VIA-Research/vTrainer" rel="noopener noreferrer" target="_blank"
+                  >vTrain (LLM Arch)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/PrincetonUniversity/LLMCompass"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >LLMCompass (LLM HW Arch)</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/pcie-bench/pcie-model" rel="noopener noreferrer" target="_blank"
+                  >PCIe Model</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/PSAL-POSTECH/ONNXimizer" rel="noopener noreferrer" target="_blank"
+                  >ONNXim</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/scale-snu/LLMSimulator" rel="noopener noreferrer" target="_blank"
+                  >LLMSimulator</a
+                >
+              </li>
+            </ol>
+          </details>
+          <details class="tool-group">
+            <summary data-count="6">Memory/Storage</summary>
+            <ol class="tool-list">
+              <li>
+                <a href="https://github.com/zxhero/gem5-CXL.git" rel="noopener noreferrer" target="_blank"
+                  >Gem5-CXL</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/CMU-SAFARI/MQSim" rel="noopener noreferrer" target="_blank"
+                  >MQSim</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/spypaul/MQSim_CXL" rel="noopener noreferrer" target="_blank"
+                  >MQSim-CXL</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/ferry-hhh/CXL-DMSim" rel="noopener noreferrer" target="_blank"
+                  >CXL-DMSim (Gem5)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/PSAL-POSTECH/M2NDP-public"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >CXL-NDP</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/VIA-Research/uPIMulator" rel="noopener noreferrer" target="_blank"
+                  >uPIMulator</a
+                >
+              </li>
+            </ol>
+          </details>
+          <details class="tool-group">
+            <summary data-count="8">CUDA/GPU Low-level</summary>
+            <ol class="tool-list">
+              <li>
+                <a href="https://github.com/NVlabs/NVBit" rel="noopener noreferrer" target="_blank">NVBit</a>:
+                SASS
+              </li>
+              <li>
+                <a
+                  href="https://github.com/hgl71964/cuasmrl/tree/reproduce"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >cuasmrl</a
+                >: SASS+RL
+              </li>
+              <li>
+                <a href="https://github.com/UniHD-CEG/cuda-flux" rel="noopener noreferrer" target="_blank"
+                  >CUDAFlux</a
+                >: LLVM and PTX
+              </li>
+              <li>
+                <a href="https://github.com/NervanaSystems/maxas" rel="noopener noreferrer" target="_blank"
+                  >MaxAs</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/daadaada/turingas" rel="noopener noreferrer" target="_blank"
+                  >TuringAs</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/openppl-public/CuAssembler"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >CuAssembler</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/decodecudabinary/Decoding-CUDA-Binary"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Decoding-CUDA-Binary</a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/0x5ec1ab/gpu-tlb" rel="noopener noreferrer" target="_blank"
+                  >Reverse-Engineering GPU TLB</a
+                >
+              </li>
+            </ol>
+          </details>
+          <details class="tool-group">
+            <summary data-count="1">Cryptography</summary>
+            <ol class="tool-list">
+              <li>
+                <a href="./blog/9-20-FHE" rel="noopener noreferrer" target="_blank"
+                  >FHE, MPC, PIR and Other Libraries</a
+                >
+              </li>
+            </ol>
+          </details>
+        </div>
+      </section>
+      <section aria-labelledby="memo-title" id="memo">
+        <h2 data-roman="X" id="memo-title">Memos</h2>
+        <div class="matter">
+          <ul class="memo-list">
+            <li>
+              System &amp; Arch Conference Deadline: [<a
+                href="https://dants.github.io/index_sysvenues_deadline.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Link</a
+              >]
+            </li>
+            <li>
+              Security Conference Deadline: [<a
+                href="https://sslab.skku.edu/deadlines.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Link</a
+              >]
+            </li>
+            <li>
+              Introduction blogs about Intel SGX: [<a
+                href="https://blog.quarkslab.com/overview-of-intel-sgx-part-1-sgx-internals.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Part I</a
+              >] [<a
+                href="https://blog.quarkslab.com/overview-of-intel-sgx-part-2-sgx-externals.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Part II</a
+              >]
+            </li>
+            <li>
+              Basic concepts about Confidential Computing (CC): [<a
+                href="https://confidentialcomputing.io/resources/white-papers-reports/"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Whitepapers</a
+              >]
+            </li>
+            <li>
+              Intel SGX: [<a
+                href="https://www.intel.com/content/www/us/en/developer/tools/software-guard-extensions/library.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Library</a
+              >]
+            </li>
+          </ul>
+          <details class="memo-more">
+            <summary>
+              <span class="memo-more-open">Show more</span>
+              <span class="memo-more-close">Show less</span>
+            </summary>
+            <ul class="memo-list">
+              <li>
+                Intel AVX-family extension: [<a
+                  href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Reference</a
+                >]
+              </li>
+              <li>
+                Linux memory management: [<a
+                  href="https://docs.kernel.org/mm/index.html"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Docs</a
+                >]
+              </li>
+              <li>
+                Page mapping: [<a
+                  href="https://github.com/dwks/pagemap"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Codes</a
+                >]
+              </li>
+              <li>
+                How to access Linux physical memory (/dev/mem): [<a
+                  href="https://github.com/radii/devmem2"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Codes</a
+                >] [<a href="https://bakhi.github.io/devmem/" rel="noopener noreferrer" target="_blank">Blog</a
+                >]
+              </li>
+              <li>
+                How to perform virtual2physical address mapping: [<a
+                  href="https://embeddedguruji.blogspot.com/2019/05/linux-module-to-convert-virtual-to.html"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Kernel</a
+                >] [<a
+                  href="https://eastrivervillage.com/Virtual-memory-to-Physical-memory/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >User 1</a
+                >] [<a
+                  href="https://shanetully.com/2014/12/translating-virtual-addresses-to-physcial-addresses-in-user-space/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >User 2</a
+                >]
+              </li>
+              <li>
+                MQ-Sim Tutorial: [<a
+                  href="https://www.youtube.com/watch?v=d40ekgmjM98&amp;t=12s&amp;ab_channel=OnurMutluLectures"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >video</a
+                >][<a
+                  href="https://safari.ethz.ch/projects_and_seminars/spring2022/lib/exe/fetch.php?media=pns_modern_ssds_fs2022_4th_before_meeting.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >slides</a
+                >]
+              </li>
+              <li>
+                A note on how to debug GPGPU-Sim: [<a
+                  href="./blog/10-25-how-to-debug-gpgpu-sim"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >note</a
+                >]
+              </li>
+              <li>
+                CXL paper reading blog series from Zhihu (Chinese) [<a
+                  href="https://zhuanlan.zhihu.com/p/673281189"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Link</a
+                >]
+              </li>
+              <li>
+                CXL cache coherence and why from Zhihu (Chinese) [<a
+                  href="https://www.zhihu.com/question/392146033"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Link</a
+                >]
+              </li>
+              <li>
+                Latency Numbers Every Programmer Should Know [<a
+                  href="https://colin-scott.github.io/personal_website/research/interactive_latency.html"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Link1</a
+                >] [<a href="https://gist.github.com/jboner/2841832" rel="noopener noreferrer" target="_blank"
+                  >Link2</a
+                >] [<a href="https://brenocon.com/dean_perf.html" rel="noopener noreferrer" target="_blank"
+                  >Link3</a
+                >]
+              </li>
+              <li>
+                ML System papers: [<a
+                  href="https://github.com/byungsoo-oh/ml-systems-papers"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Link</a
+                >]
+              </li>
+              <li>
+                Resource Collection of Performance Measurement/Analysis [<a
+                  href="./blog/6-19-Perf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >here</a
+                >]
+              </li>
+              <li>
+                LaTeX Symbols: [<a
+                  href="https://artofproblemsolving.com/wiki/index.php/LaTeX:Symbols"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Link1</a
+                >] [<a
+                  href="https://ctan.math.utah.edu/ctan/tex-archive/info/symbols/comprehensive/symbols-a4.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Link2</a
+                >]
+              </li>
+              <li>
+                Instruction latency: [<a
+                  href="https://kib.kiev.ua/x86docs/Intel/ThroughputLatency/336289-002.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >PDF1</a
+                >] [<a
+                  href="https://www.agner.org/optimize/instruction_tables.pdf"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >PDF2</a
+                >]
+              </li>
+            </ul>
+          </details>
+        </div>
       </section>
       <section aria-labelledby="oths-title" id="oths">
-        <h2 id="oths-title">Others</h2>
-        <aside aria-label="Pool" class="callout callout--pool">
-          <p class="callout-label">Off the Clock: Pool</p>
-          <p class="callout-text">
-            I enjoy playing pool and am a member of the <strong>UVA Pool Club</strong>.
-            <strong>Pool Shot Lab</strong> is a physics-based pool shot simulator I built with
-            <em>Claude Opus 5.5</em>. You can set up a layout, take a shot, and see where every ball goes.
-          </p>
-          <div class="callout-actions">
-            <a href="./pool-sim-v1/pool-shot-lab.html">Play Pool Shot Lab</a>
-            <span class="callout-note">Best on a desktop browser.</span>
-          </div>
-        </aside>
-        <ul class="plain-card-list">
-          <li><a href="https://taoxiease.github.io/advice/">Advice collection by Prof. Tao Xie</a></li>
-          <li>
-            <a href="https://www.youtube.com/live/ywBHYaaqDgI?si=9xg-ElQIraAQBJOZ"
-              >A nice talk by Prof. Lin Zhong</a
-            >
-          </li>
-        </ul>
+        <h2 data-roman="XI" id="oths-title">Others</h2>
+        <div class="matter">
+          <aside aria-label="Pool" class="callout callout--pool">
+            <p class="callout-label">Off the Clock: Pool</p>
+            <p class="callout-text">
+              I enjoy playing pool and am a member of the <strong>UVA Pool Club</strong>.
+              <strong>Pool Shot Lab</strong> is a physics-based pool shot simulator I built with
+              <em>Claude Opus 5.5</em>. You can set up a layout, take a shot, and see where every ball goes.
+            </p>
+            <div class="callout-actions">
+              <a href="./pool-sim-v1/pool-shot-lab.html" rel="noopener noreferrer" target="_blank"
+                >Play Pool Shot Lab</a
+              >
+              <span class="callout-note">Best on a desktop browser.</span>
+            </div>
+          </aside>
+          <ul class="plain-card-list">
+            <li>
+              <a href="https://taoxiease.github.io/advice/" rel="noopener noreferrer" target="_blank"
+                >Advice collection by Prof. Tao Xie</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.youtube.com/live/ywBHYaaqDgI?si=9xg-ElQIraAQBJOZ"
+                rel="noopener noreferrer"
+                target="_blank"
+                >A nice talk by Prof. Lin Zhong</a
+              >
+            </li>
+          </ul>
+        </div>
       </section>
     </main>
     <footer id="visitors">
@@ -787,7 +1266,12 @@
         <p>Updated <span id="lastUpdated">December 2026</span></p>
         <a href="#top">Back to top ↑</a>
       </div>
-      <a class="map" href="https://mapmyvisitors.com/web/1c59v" referrerpolicy="no-referrer"
+      <a
+        class="map"
+        href="https://mapmyvisitors.com/web/1c59v"
+        referrerpolicy="no-referrer"
+        rel="noopener noreferrer"
+        target="_blank"
         ><span>Visitor map</span>
         <img
           alt="Map of visits to Yang Yang’s homepage"
@@ -797,8 +1281,53 @@
           width="300"
       /></a>
     </footer>
+    <dialog id="finder" aria-label="Search this page">
+      <div class="query-line">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.8" />
+          <path d="m15 15 6 6" /></svg
+        ><input
+          type="search"
+          id="term"
+          autofocus
+          autocomplete="off"
+          aria-label="Search"
+          placeholder="Search sections, papers, people, tools…"
+        />
+        <button class="close" aria-label="Close search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div id="matches" aria-label="Results"></div>
+      <div class="hint">
+        <span id="num" role="status"></span><span>↑ ↓ &nbsp; Navigate &nbsp; · &nbsp; Enter &nbsp; Go</span>
+      </div>
+    </dialog>
+    <dialog id="cite" aria-labelledby="cite-heading">
+      <button class="close" aria-label="Close citation">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <h3 id="cite-heading">Cite this paper</h3>
+      <textarea readonly id="citation" rows="7" aria-label="Citation"></textarea>
+      <div class="copy-row">
+        <button class="copy" type="button">Copy citation</button
+        ><span aria-live="polite" id="copy-status"></span>
+      </div>
+    </dialog>
+
     <script>
-      const root = document.documentElement;
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => Array.from(document.querySelectorAll(s));
+      const root = document.documentElement,
+        motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const clean = (el) => el.textContent.trim().replace(/\s+/g, " ");
+      const norm = (s) =>
+        s
+          .toLowerCase()
+          .replace(/æ/g, "ae")
+          .replace(/[’']/g, "")
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "");
       const themeToggle = document.querySelector(".theme-toggle");
       const portrait = document.querySelector(".portrait");
       const lightPortrait = portrait.getAttribute("src");
@@ -823,51 +1352,225 @@
         });
       }
 
-      document.querySelectorAll(".actions button[aria-controls]").forEach((button) => {
-        const panel = document.getElementById(button.getAttribute("aria-controls"));
-        button.addEventListener("click", () => {
-          panel.hidden = !panel.hidden;
-          button.setAttribute("aria-expanded", String(!panel.hidden));
-        });
-      });
-
-      const more = document.querySelector(".nav-more");
-      document.addEventListener("click", (event) => {
-        if (!more.contains(event.target) || event.target.closest("a")) more.open = false;
-      });
-      document.addEventListener("focusin", (event) => {
-        if (!more.contains(event.target)) more.open = false;
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && more.open) {
-          more.open = false;
-          more.querySelector("summary").focus();
-        }
-      });
-
-      const navLinks = document.querySelectorAll(".navbar a");
-      const sections = document.querySelectorAll("main section, footer");
-      let currentSection;
-
-      function updateNavigation() {
+      // Navigation and reading progress
+      const parts = $$("main section,footer");
+      const jumpLinks = $$(".navbar a");
+      let current = "",
+        tickQueued = false;
+      const more = $(".nav-more");
+      function track() {
+        tickQueued = false;
         let active = "#top";
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top > 100) break;
-          active = "#" + section.id;
+        for (const sec of parts) if (sec.getBoundingClientRect().top < 115) active = "#" + sec.id;
+        const max = root.scrollHeight - innerHeight;
+        if (scrollY >= max - 3 && max > 0) active = "#visitors";
+        root.style.setProperty("--progress", Math.min(1, Math.max(0, scrollY / (max || 1))));
+        if (active === current) return;
+        current = active;
+        jumpLinks.forEach((a) => {
+          if (a.hash === active) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+        if (more)
+          more.classList.toggle(
+            "is-current",
+            !!more.querySelector("a[aria-current]") &&
+              !$$(".navbar>a").some((a) => a.hash === active && a.clientWidth),
+          );
+      }
+      function schedule() {
+        if (!tickQueued) {
+          tickQueued = true;
+          requestAnimationFrame(track);
         }
-        if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) active = "#visitors";
-        if (active === currentSection) return;
-        currentSection = active;
-        navLinks.forEach((link) => {
-          if (link.hash === active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
+      }
+      window.addEventListener("resize", () => {
+        current = "";
+      });
+      for (const type of ["scroll", "resize", "load"]) addEventListener(type, schedule, { passive: true });
+      schedule();
+      if (more) {
+        document.addEventListener("click", (e) => {
+          if (!more.contains(e.target) || e.target.closest("a")) more.open = false;
+        });
+        document.addEventListener("focusin", (e) => {
+          if (!more.contains(e.target)) more.open = false;
         });
       }
+      // Dialogs and publication actions
+      $$("dialog").forEach((dialog) => {
+        dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (e) => {
+          if (e.target !== dialog) return;
+          const r = dialog.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+            dialog.close();
+        });
+      });
+      $$(".actions .text-button").forEach((button) =>
+        button.addEventListener("click", () => {
+          const panel = document.getElementById(button.getAttribute("aria-controls"));
+          panel.hidden = !panel.hidden;
+          button.setAttribute("aria-expanded", String(!panel.hidden));
+          schedule();
+        }),
+      );
+      $$(".cite-button").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const article = btn.closest(".paper"),
+            read = (s) => clean(article.querySelector(s));
+          $("#citation").value =
+            read(".authors") +
+            ". “" +
+            read("h3") +
+            ".” " +
+            read(".venue-info") +
+            ". " +
+            article.querySelector(".actions a").href;
+          $("#copy-status").textContent = "";
+          $("#cite").showModal();
+        }),
+      );
+      $(".copy").addEventListener("click", async () => {
+        const field = $("#citation");
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(field.value);
+          copied = true;
+        } catch {
+          field.focus();
+          field.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch {}
+        }
+        $("#copy-status").textContent = copied ? "Copied" : "Text selected. Use ⌘C or Ctrl+C.";
+      });
+      // Page search includes papers and resources inside collapsed sections.
+      function reveal(target) {
+        for (let el = target; el; el = el.parentElement) if (el.tagName === "DETAILS") el.open = true;
+        const abstract = target.closest(".abstract");
+        if (abstract) {
+          abstract.hidden = false;
+          document
+            .querySelector('[aria-controls="' + abstract.id + '"]')
+            .setAttribute("aria-expanded", "true");
+        }
 
-      window.addEventListener("scroll", updateNavigation, { passive: true });
-      window.addEventListener("resize", updateNavigation);
-      window.addEventListener("load", updateNavigation);
-      updateNavigation();
+        if (more) more.open = false;
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ block: "start", behavior: motion.matches ? "instant" : "smooth" });
+          target.classList.remove("found");
+          void target.offsetWidth;
+          target.classList.add("found");
+          if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          schedule();
+        });
+      }
+      const entries = [];
+      function item(el, title, kind, keywords = "") {
+        if (!el || !title) return;
+        entries.push({ el, title, kind, match: norm([title, kind, keywords].join(" ")) });
+      }
+      item($(".profile"), "Yang Yang", "Profile", clean($(".bio")));
+      for (const sec of $$("main section")) item(sec, clean(sec.querySelector("h2")), "Section");
+      for (const el of $$(".paper"))
+        item(el, clean(el.querySelector("h3")), clean(el.querySelector(".venue")), clean(el));
+      for (const el of $$(".experience,.education"))
+        item(
+          el,
+          clean(el.querySelector("h3")),
+          el.classList.contains("education") ? "Education" : "Experience",
+          clean(el),
+        );
+      for (const el of $$(".news-item"))
+        item(el, clean(el.querySelector("p")), clean(el.querySelector("time")));
+      for (const el of $$(".tool-list li,.memo-list li,.info-item,.plain-card-list li"))
+        item(el, clean(el), clean(el.closest("section").querySelector("h2")));
+      item($(".callout--pool"), "Pool Shot Lab", "Others", "Simulator UVA Pool Club");
+      item($("footer"), "Visitor map", "Footer");
+      const finder = $("#finder"),
+        query = $("#term"),
+        results = $("#matches");
+      for (const el of $$(".interest-notes dd"))
+        item(el, clean(el.previousElementSibling) + " research", "Interests", clean(el));
+      let matching = [],
+        selected = 0;
+      function choose(n) {
+        if (!matching.length) return;
+        selected = (n + matching.length) % matching.length;
+        const list = [...results.children];
+        list.forEach((r, i) => r.classList.toggle("selected", i === selected));
+        list[selected]?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+      function go(i) {
+        const match = matching[i];
+        if (!match) return;
+        finder.close();
+        reveal(match.el);
+      }
+      function search() {
+        const phrase = norm(query.value).trim(),
+          words = phrase.split(/\s+/);
+        matching = phrase
+          ? entries
+              .filter((e) => words.every((w) => e.match.includes(w)))
+              .sort((a, b) => Number(norm(b.title).includes(phrase)) - Number(norm(a.title).includes(phrase)))
+          : entries.filter((e) => e.kind === "Section" || e.kind === "Profile");
+        results.textContent = "";
+        selected = 0;
+        matching.forEach(({ title, kind }, i) => {
+          const b = document.createElement("button"),
+            label = document.createElement("span"),
+            tag = document.createElement("small");
+          label.textContent = title;
+          tag.textContent = kind;
+          b.title = title;
+          b.append(label, tag);
+          b.addEventListener("click", () => go(i));
+          results.append(b);
+        });
+        if (!matching.length) {
+          const msg = document.createElement("p");
+          msg.textContent = "No matches. Try a paper, person or topic.";
+          results.append(msg);
+        }
+        $("#num").textContent = matching.length + (matching.length === 1 ? " match" : " matches");
+        if (matching.length) choose(0);
+      }
+      function openSearch() {
+        if (more) more.open = false;
+        finder.showModal();
+        query.value = "";
+        query.focus();
+        search();
+      }
+      $$(".open-finder").forEach((b) => b.addEventListener("click", openSearch));
+      query.addEventListener("input", search);
+      query.addEventListener("keydown", (e) => {
+        if (["ArrowUp", "ArrowDown", "Enter"].includes(e.key)) {
+          e.preventDefault();
+          if (e.key === "Enter") go(selected);
+          else choose(selected + (e.key === "ArrowDown" ? 1 : -1));
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && more?.open) {
+          more.open = false;
+          more.querySelector("summary").focus();
+          return;
+        }
+        if ($("dialog[open]") || e.target.closest?.("input,textarea,[contenteditable]")) return;
+        if (
+          (e.key === "/" && !e.ctrlKey && !e.metaKey) ||
+          ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
+        ) {
+          e.preventDefault();
+          openSearch();
+          return;
+        }
+      });
 
       const lastUpdated = new Date(document.lastModified);
       if (!Number.isNaN(lastUpdated.getTime())) {
