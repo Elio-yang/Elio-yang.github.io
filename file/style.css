@@ -289,7 +289,7 @@ footer {
 /* Profile and bio */
 .profile {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
+  grid-template-columns: 144px minmax(0, 1fr);
   gap: 35px;
   align-items: center;
   padding: 30px 0 23px;
@@ -300,8 +300,7 @@ footer {
   width: 100%;
   height: auto;
   display: block;
-  aspect-ratio: 1;
-  object-fit: contain;
+  border-radius: 4px;
 }
 [data-theme="dark"] .portrait {
   mix-blend-mode: lighten;
@@ -706,7 +705,7 @@ footer {
     display: flex;
   }
   .profile {
-    grid-template-columns: 148px 1fr;
+    grid-template-columns: 126px 1fr;
     gap: 25px;
   }
   .internship {
@@ -732,7 +731,7 @@ footer {
     display: flex;
   }
   .profile {
-    grid-template-columns: 125px minmax(0, 1fr);
+    grid-template-columns: 108px minmax(0, 1fr);
     gap: 19px;
   }
   .role {
@@ -803,7 +802,7 @@ footer {
     flex-basis: 32px;
   }
   .profile {
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 86px 1fr;
     gap: 0 15px;
     padding: 23px 0 15px;
     grid-template-areas: "portrait name" "portrait role" "address address" "profiles profiles";
@@ -953,7 +952,7 @@ footer {
     gap: 13px;
   }
   .profile {
-    grid-template-columns: 85px 1fr;
+    grid-template-columns: 74px 1fr;
     gap: 0 12px;
   }
   .zh {
@@ -982,7 +981,7 @@ footer {
     font-size: 14px;
   }
   .profile {
-    grid-template-columns: 76px 1fr;
+    grid-template-columns: 66px 1fr;
   }
   .topics {
     font-size: 14px;
