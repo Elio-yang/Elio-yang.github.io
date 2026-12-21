@@ -194,7 +194,7 @@ svg {
 }
 .navbar > a,
 .navbar summary,
-.theme-toggle {
+.theme-toggle:not([hidden]) {
   position: relative;
   display: flex;
   align-items: center;
